@@ -1,0 +1,4 @@
+name: VelocityKickDuringConfigPlugin
+version: 1.0
+main: at.davidmayr.velocity.test.VelocityKickDuringConfigPlugin
+api-version: "26.1"

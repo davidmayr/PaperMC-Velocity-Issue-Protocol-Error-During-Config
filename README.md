@@ -1,0 +1,4 @@
+- Run ./gradlew build
+- Run docker-compose up -d
+- Join localhost:25577 on 26.1.2
+- Get kicked

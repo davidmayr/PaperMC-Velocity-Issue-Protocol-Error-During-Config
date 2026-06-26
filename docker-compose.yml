@@ -1,0 +1,45 @@
+
+services:
+  mc:
+    image: itzg/minecraft-server:latest
+    tty: true
+    stdin_open: true
+    ports:
+      - "25588:25565"
+    environment:
+      EULA: "TRUE"
+      VERSION: "26.1.2"
+      ONLINE_MODE: "FALSE"
+      TYPE: "PAPER"
+      OPS: |
+        MenschenToaster
+      CFG_VELOCITY_ENABLED: "true"
+    volumes:
+      - ./server-config/:/data/config/
+      - ./build/libs/VelocityKickDuringConfig-1.0-SNAPSHOT.jar:/data/plugins/plugin.jar
+  mc2:
+    image: itzg/minecraft-server:latest
+    tty: true
+    stdin_open: true
+    ports:
+      - "25589:25565"
+    environment:
+      EULA: "TRUE"
+      VERSION: "26.1.2"
+      ONLINE_MODE: "FALSE"
+      TYPE: "PAPER"
+      OPS: |
+        MenschenToaster
+      CFG_VELOCITY_ENABLED: "true"
+    volumes:
+      - ./server-config/:/data/config/
+  proxy:
+    image: itzg/mc-proxy
+    environment:
+      TYPE: "VELOCITY"
+      REPLACE_ENV_VARIABLES: "true"
+    ports:
+      - "25577:25577"
+    volumes:
+      - ./velocity.toml:/server/velocity.toml
+      - ./forwarding.secret:/server/forwarding.secret
